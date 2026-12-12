@@ -1,0 +1,622 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PENG PLAY — We Make Games. We Build Worlds.</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .chamfer-btn {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+    .chamfer-card {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    }
+    .spotlight-peng-crop {
+      transform-origin: 15% 100%;
+    }
+    @keyframes gentle-float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-gentle-float {
+      animation: gentle-float 5s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-gentle-float { animation: none; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-brand-charcoal text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-50 bg-brand-charcoal/95 border-b border-dark-surface-container-high">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Official PENG PLAY Brand Icon & Wordmark -->
+      <a href="#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange rounded-DEFAULT">
+        <img src="assets/logo.png" alt="PENG PLAY official studio icon" class="w-10 h-10 object-contain transition-transform duration-state-change ease-state-change group-hover:scale-105">
+        <span class="font-display text-headline-sm text-dark-on-surface tracking-tight uppercase" data-design-text-token="headline-sm">
+          PENG PLAY
+        </span>
+      </a>
+
+      <!-- Main Navigation Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#home" class="font-headline text-label-lg text-brand-orange uppercase tracking-wider transition-colors duration-state-change hover:text-dark-on-surface" data-design-text-token="label-lg">HOME</a>
+        <a href="games.html#catalogue" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">OUR GAMES</a>
+        <a href="#about-us" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">ABOUT US</a>
+        <a href="#socials" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">SOCIALS</a>
+        <!-- <a href="#socials" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">CONTACT</a> -->
+      </nav>
+
+      <!-- Subtle Studio Channel + Mobile Menu -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-on-surface-variant uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange">
+          <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+          <span data-design-text-token="label-md">DISCORD</span>
+        </a>
+
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-dark-surface-container-high text-dark-on-surface transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-surface-container border-t border-dark-surface-container-high px-page-margin py-gutter-lg">
+      <nav aria-label="Mobile" class="flex flex-col gap-gutter-md">
+        <a href="#home" class="font-headline text-label-lg text-brand-orange uppercase" data-design-text-token="label-lg">HOME</a>
+        <a href="games.html#catalogue" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">OUR GAMES</a>
+        <a href="#about-us" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">ABOUT US</a>
+        <a href="#socials" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">SOCIALS</a>
+        <!-- <a href="#socials" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">CONTACT</a> -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. FULL-BLEED GAME-LANDING HERO -->
+    <section id="home" class="relative overflow-hidden bg-brand-charcoal text-dark-on-surface pt-gutter-xl pb-section">
+      <!-- Atmospheric World Backdrop + Directional Scrim -->
+      <div class="absolute inset-0 pointer-events-none">
+        <img src="assets/peng-world.png" alt class="w-full h-full object-cover opacity-40">
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal via-brand-charcoal/85 to-brand-charcoal/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal via-transparent to-brand-charcoal/60"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <!-- Upper Hero Row: Asymmetric Headline + Character Dossier Stage -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-gutter-md">
+          <!-- Left: Stacked Expressive Display Headline + Chamfered CTAs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <div class="flex flex-col items-start">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-dark-on-surface uppercase tracking-tight leading-none text-balance">good play.</h1>
+              <span class="font-display text-display-lg-mobile md:text-display-lg text-brand-orange uppercase tracking-tight leading-none -mt-1" data-design-text-token="display-lg">Peng PLAY.</span>
+            </div>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty">
+              Discover what&#39;s new and what&#39;s next from pengplay.
+            </p>
+
+            <!-- Chamfered Action Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="games.html#catalogue" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md chamfer-btn bg-brand-orange text-brand-charcoal font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange">
+                <span data-design-text-token="label-lg">EXPLORE OUR Work</span>
+              </a>
+
+              <a href="#about-us" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md chamfer-btn bg-dark-surface-container text-dark-on-surface border border-dark-outline font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-brand-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-on-surface">
+                <span data-design-text-token="label-lg">About pengPlay</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: IN THE SPOTLIGHT Featured Content Carousel -->
+          <div id="spotlight-panel" class="lg:col-span-5 relative flex flex-col xl:flex-row items-center justify-end gap-gutter-md">
+            <div class="w-full max-w-md border border-dark-surface-container-highest bg-dark-surface-container/95 p-gutter-lg flex flex-col gap-gutter-md chamfer-card" aria-live="polite">
+              <div class="w-full flex items-center justify-between pb-gutter-sm border-b border-dark-surface-container-highest">
+                <span id="spotlight-heading" class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">IN THE SPOTLIGHT</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="spotlight-index" class="font-label text-label-md text-dark-on-surface uppercase tabular-nums" data-design-text-token="label-md">01 / 03</span>
+                </div>
+              </div>
+
+              <div id="spotlight-stage" class="flex flex-col gap-gutter-md transition-all duration-surface-enter ease-state-change">
+                <!-- Cinematic Artwork -->
+                <div class="relative w-full overflow-hidden border border-dark-surface-container-highest bg-brand-charcoal">
+                  <img id="spotlight-img" src="assets/peng2.jpeg" alt="Illustrated icy mountain world inspired by PENG" class="w-full h-56 object-cover scale-[1.55] origin-[55%_58%]">
+                  <div id="spotlight-badge-wrap" class="absolute top-3 left-3">
+                    <span id="spotlight-badge" data-component-id="badge-spotlight-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs chamfer-btn bg-brand-orange text-brand-charcoal font-label uppercase">
+                      <span class="font-label text-label-md" data-design-text-token="label-md">COMING SOON</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Title, Meta & CTA -->
+                <div id="spotlight-meta" class="flex flex-col items-start gap-gutter-sm min-h-[212px]">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span id="spotlight-genre" class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">ACTION ADVENTURE · UPCOMING RELEASE</span>
+                  </div>
+                  <h2 id="spotlight-title" class="font-display text-headline-md text-dark-on-surface uppercase" data-design-text-token="headline-md">
+                    PENG
+                  </h2>
+                  <p id="spotlight-desc" class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                    Our flagship action-adventure following Peng and Pong across vibrant, hand-crafted worlds.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Carousel Navigation Indicators -->
+            <div class="flex flex-row xl:flex-col items-center justify-center gap-gutter-sm" role="group" aria-label="Spotlight carousel indicator">
+              <button type="button" data-slide-idx="0" aria-label="Featured item 1: PENG" aria-pressed="true" class="spotlight-dot w-2.5 h-2.5 rounded-full bg-brand-orange scale-110 transition-all duration-state-change hover:scale-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"></button>
+              <button type="button" data-slide-idx="1" aria-label="Featured item 2: WORDAH" aria-pressed="false" class="spotlight-dot w-2.5 h-2.5 rounded-full border border-dark-on-surface-variant opacity-50 bg-transparent transition-all duration-state-change hover:scale-125 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"></button>
+              <button type="button" data-slide-idx="2" aria-label="Featured item 3: WHAT&#39;S HAPPENING AT PENG PLAY?" aria-pressed="false" class="spotlight-dot w-2.5 h-2.5 rounded-full border border-dark-on-surface-variant opacity-50 bg-transparent transition-all duration-state-change hover:scale-125 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDIO INTRODUCTION (Asymmetric Editorial Spread) -->
+    <section id="about-us" class="py-section lg:py-section-lg bg-light-surface text-light-on-surface">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col items-start gap-gutter-sm">
+          <span class="font-label text-label-md text-light-primary uppercase" data-design-text-token="label-md">A LITTLE ABOUT PENG PLAY</span>
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface uppercase text-balance" data-design-text-token="display-lg">
+            WE TAKE PLAY SERIOUSLY. OURSELVES? NOT SO MUCH.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-7 lg:pl-gutter-xl flex flex-col items-start gap-gutter-lg">
+          <p class="font-headline text-headline-md text-light-on-surface text-pretty" data-design-text-token="headline-md">FUN IS OUR LOVE LANGUAGE.</p>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">Peng Play is a video game developer known for creating original video games and interactive experiences. A creative studio exploring different ways to bring people some joy through play. We work across games and interactive experiences, combining creativity and technology. The formats may change, but the aim stays the same: to make things people genuinely enjoy. We sweat the details so you can enjoy the chaos. </p>
+          <a href="#socials" data-component-id="button-secondary-light" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md chamfer-btn bg-brand-charcoal text-dark-on-surface font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+            <span data-design-text-token="label-lg">MEET OUR COMMUNITY</span>
+            <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. THE PENG PLAY WAY (2-Column Editorial Philosophy) -->
+    <section class="py-section lg:py-section-lg bg-brand-charcoal text-dark-on-surface">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          
+          <h2 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface uppercase text-balance" data-design-text-token="display-lg">
+            SO, WHAT MAKES US TICK?
+          </h2>
+          <p class="font-headline text-headline-sm text-brand-orange uppercase text-pretty" data-design-text-token="headline-sm">
+            BUGS! JUST KIDDING, WE FIX THOSE!</p>
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            What really keeps us going is the joy of creating things people love to play. We&#39;re curious by nature, particular about the details, and always looking for another way to make someone&#39;s day a little more fun.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 divide-y divide-dark-surface-container-highest border-y border-dark-surface-container-highest">
+          <!-- 01 -->
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-lg group">
+            <div class="flex items-start gap-gutter-lg">
+              <span class="font-label text-label-md text-brand-orange tabular-nums pt-1" data-design-text-token="label-md">01</span>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-dark-on-surface uppercase group-hover:text-brand-orange transition-colors duration-state-change" data-design-text-token="headline-md">FUN COMES FIRST</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  If it&#39;s not enjoyable, what&#39;s the point? We want every experience to give people a reason to smile, compete, explore or come back for more.
+                </p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant group-hover:text-brand-orange transition-colors duration-state-change shrink-0" aria-hidden="true">sentiment_very_satisfied</span>
+          </div>
+
+          <!-- 02 -->
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-lg group">
+            <div class="flex items-start gap-gutter-lg">
+              <span class="font-label text-label-md text-brand-orange tabular-nums pt-1" data-design-text-token="label-md">02</span>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-dark-on-surface uppercase group-hover:text-brand-orange transition-colors duration-state-change" data-design-text-token="headline-md">CHARACTER MATTERS</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  We like things with personality. From the way something looks to the way it feels, the little details deserve attention.
+                </p>
+              </div>
+            </div>
+            <img src="assets/peng.png" alt="Peng character" class="w-12 h-12 object-contain shrink-0">
+          </div>
+
+          <!-- 03 -->
+          <div class="py-gutter-xl flex items-center justify-between gap-gutter-lg group">
+            <div class="flex items-start gap-gutter-lg">
+              <span class="font-label text-label-md text-brand-orange tabular-nums pt-1" data-design-text-token="label-md">03</span>
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-md text-dark-on-surface uppercase group-hover:text-brand-orange transition-colors duration-state-change" data-design-text-token="headline-md">THERE&#39;S ALWAYS ANOTHER WAY TO PLAY</h3>
+                <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+                  We&#39;re not interested in keeping fun in one box. Different platforms, different experiences and different ways to bring people together.
+                </p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-dark-on-surface-variant group-hover:text-brand-orange transition-colors duration-state-change shrink-0" aria-hidden="true">explore</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOCIALS (Dedicated Social Media Hub) -->
+    <section id="socials" class="py-section lg:py-section-lg bg-light-surface text-light-on-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-primary uppercase" data-design-text-token="label-md">STAY IN THE LOOP</span>
+            <h2 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface uppercase text-balance" data-design-text-token="display-lg">
+              FIND US OUT THERE.
+            </h2>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+            The games are only part of the fun. Come hang out with us, see what we&#39;re working on and get to know the people behind Peng Play.
+          </p>
+        </div>
+
+        <!-- Three Prominent Social Media Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <!-- Card 01: INSTAGRAM -->
+          <a href="https://www.instagram.com/pengplay.dev" target="_blank" rel="noopener noreferrer" data-component-id="card-social-active" data-component-type="card" data-component-variant="interactive" class="chamfer-card bg-brand-charcoal text-dark-on-surface border border-brand-charcoal p-gutter-xl flex flex-col justify-between gap-gutter-xl transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-brand-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-md border-b border-dark-surface-container-highest">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-dark-surface-container text-brand-orange">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                  </span>
+                  <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">INSTAGRAM</span>
+                </div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">01</span>
+              </div>
+
+              <h3 class="font-display text-headline-md text-dark-on-surface group-hover:text-brand-orange transition-colors duration-state-change" data-design-text-token="headline-md">
+                @pengplay.dev</h3>
+
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Behind-the-scenes moments, artwork, announcements and a little glimpse into life at Peng Play.
+              </p>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm chamfer-btn bg-brand-orange text-brand-charcoal font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change group-hover:translate-x-0.5">
+                <span data-design-text-token="label-lg">FOLLOW US</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 02: DISCORD -->
+          <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" data-component-id="card-social-active" data-component-type="card" data-component-variant="interactive" class="chamfer-card bg-brand-charcoal text-dark-on-surface border border-brand-charcoal p-gutter-xl flex flex-col justify-between gap-gutter-xl transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-brand-orange focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange group">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-md border-b border-dark-surface-container-highest">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-dark-surface-container text-brand-orange">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"></path>
+                    </svg>
+                  </span>
+                  <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">DISCORD</span>
+                </div>
+                <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">02</span>
+              </div>
+
+              <h3 class="font-display text-headline-md text-dark-on-surface uppercase group-hover:text-brand-orange transition-colors duration-state-change" data-design-text-token="headline-md">
+                WANT TO HELP US TEST?
+              </h3>
+
+              <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Join the Peng Play community to hear about upcoming playtesting opportunities, get development updates and find out how you could become part of the testing team.
+              </p>
+
+              <p class="font-body text-body-sm text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                Playtesting opportunities are announced through the community and participation is subject to availability and selection.
+              </p>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <span class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm chamfer-btn bg-brand-orange text-brand-charcoal font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change group-hover:translate-x-0.5">
+                <span data-design-text-token="label-lg">JOIN OUR DISCORD</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- Card 03: YOUTUBE (COMING SOON) -->
+          <article data-component-id="card-social-upcoming" data-component-type="card" data-component-variant="elevated" class="chamfer-card bg-light-surface-container text-light-on-surface border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-brand-charcoal text-brand-orange">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                    </svg>
+                  </span>
+                  <span class="font-label text-label-md text-light-primary uppercase" data-design-text-token="label-md">YOUTUBE</span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">03</span>
+              </div>
+
+              <h3 class="font-display text-headline-md text-light-on-surface uppercase" data-design-text-token="headline-md">
+                WATCH THIS SPACE.
+              </h3>
+
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Trailers, development videos, gameplay footage and a closer look at what we&#39;re creating.
+              </p>
+            </div>
+
+            <div class="pt-gutter-sm">
+              <span data-component-id="badge-social-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm chamfer-btn bg-brand-charcoal text-brand-orange font-label uppercase">
+                <span class="font-label text-label-md" data-design-text-token="label-md">COMING SOON</span>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-surface-container-high py-section">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Studio Identity -->
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <a href="#home" class="flex items-center gap-gutter-sm">
+          <img src="assets/logo.png" alt="PENG PLAY official studio icon" class="w-10 h-10 object-contain">
+          <span class="font-display text-headline-sm text-dark-on-surface uppercase" data-design-text-token="headline-sm">PENG PLAY</span>
+        </a>
+        <p class="font-body text-body-sm text-dark-on-surface-variant max-w-sm" data-design-text-token="body-sm">Good Play. Peng Play</p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-brand-orange uppercase mb-gutter-xs" data-design-text-token="label-md">STUDIO</span>
+        <a href="#home" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">HOME</a>
+        <a href="games.html#catalogue" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">OUR GAMES</a>
+        <a href="#about-us" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">ABOUT US</a>
+        <a href="#socials" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">SOCIALS</a>
+       <!-- <a href="#socials" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">CONTACT</a> -->
+      </div>
+
+      <!-- Official Social Channels -->
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-brand-orange uppercase mb-gutter-xs" data-design-text-token="label-md">CONNECT</span>
+        <a href="https://www.instagram.com/pengplay.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">photo_camera</span>
+          <span>Instagram (@peng.play.dev)</span>
+        </a>
+        <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">forum</span>
+          <span>Discord Community</span>
+        </a>
+        <div class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
+          <span>YouTube (Coming soon)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-dark-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">© 2026 PENG PLAY · pengplay.dev</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">GAMES &amp; INTERACTION</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          menu.classList.toggle('hidden');
+        });
+      }
+
+      const spotlightItems = [
+        {
+          heading: 'IN THE SPOTLIGHT',
+          index: '01 / 03',
+          img: 'assets/peng2.jpeg',
+          alt: 'Gameplay illustration of Peng in clover crest',
+          imgClass: 'scale-[1.55] spotlight-peng-crop',
+          status: 'COMING SOON',
+          genre: 'ACTION ADVENTURE · UPCOMING RELEASE',
+          title: 'PENG',
+          desc: 'Our flagship action-adventure following Peng and Pong across vibrant, hand-crafted worlds.',
+        },
+        {
+          heading: 'IN THE SPOTLIGHT',
+          index: '02 / 03',
+          img: 'assets/wordah1.jpeg',
+          alt: 'Wordah word games illustration',
+          imgClass: 'object-top',
+          status: '',
+          genre: 'DISCORD BOT · INTERACTIVE EXPERIENCE',
+          title: 'WORDAH',
+          desc: 'Meet Wordah, bringing a different kind of play to Discord communities.',
+          ctaLabel: 'DISCOVER WORDAH',
+          ctaHref: 'games.html#project-wordah'
+        },
+        {
+          heading: 'IN THE SPOTLIGHT',
+          index: '03 / 03',
+          img: 'assets/peng_work.jpeg',
+          alt: 'Illustrated world inspired by Peng Play',
+          status: '',
+          genre: 'STUDIO SPOTLIGHT',
+          title: "WHAT'S HAPPENING AT PENG PLAY?",
+          desc: "Announcements, development previews and a closer look at what's happening behind the scenes.",
+          ctaLabel: 'EXPLORE SOCIALS',
+          ctaHref: '#socials'
+        }
+      ];
+
+      const panelEl = document.getElementById('spotlight-panel');
+      const stageEl = document.getElementById('spotlight-stage');
+      const dots = document.querySelectorAll('.spotlight-dot');
+      const headingEl = document.getElementById('spotlight-heading');
+      const idxEl = document.getElementById('spotlight-index');
+      const imgEl = document.getElementById('spotlight-img');
+      const badgeWrapEl = document.getElementById('spotlight-badge-wrap');
+      const badgeEl = document.getElementById('spotlight-badge');
+      const genreEl = document.getElementById('spotlight-genre');
+      const titleEl = document.getElementById('spotlight-title');
+      const descEl = document.getElementById('spotlight-desc');
+      const ctaEl = document.getElementById('spotlight-cta');
+
+      let currentSlide = 0;
+      let autoplayTimer = null;
+      let transitionTimer = null;
+      let isPaused = false;
+      const AUTOPLAY_MS = 6000;
+      const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function applySlide(idx) {
+        const item = spotlightItems[idx];
+        if (!item) return;
+        currentSlide = idx;
+
+        if (headingEl) headingEl.textContent = item.heading;
+        if (idxEl) idxEl.textContent = item.index;
+        if (imgEl) {
+          imgEl.src = item.img;
+          imgEl.alt = item.alt;
+          imgEl.className = 'w-full h-56 object-cover' + (item.imgClass ? ' ' + item.imgClass : '');
+        }
+        if (badgeWrapEl && badgeEl && badgeEl.firstElementChild) {
+          if (item.status) {
+            badgeEl.firstElementChild.textContent = item.status;
+            badgeWrapEl.classList.remove('hidden');
+          } else {
+            badgeWrapEl.classList.add('hidden');
+          }
+        }
+        if (genreEl) genreEl.textContent = item.genre;
+        if (titleEl) titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.desc;
+        if (ctaEl) {
+          ctaEl.setAttribute('href', item.ctaHref);
+          if (ctaEl.firstElementChild) ctaEl.firstElementChild.textContent = item.ctaLabel;
+        }
+
+        dots.forEach(function (dot, i) {
+          const active = i === idx;
+          dot.setAttribute('aria-pressed', String(active));
+          if (active) {
+            dot.classList.add('bg-brand-orange', 'scale-110');
+            dot.classList.remove('border', 'border-dark-on-surface-variant', 'opacity-50', 'bg-transparent');
+          } else {
+            dot.classList.remove('bg-brand-orange', 'scale-110');
+            dot.classList.add('border', 'border-dark-on-surface-variant', 'opacity-50', 'bg-transparent');
+          }
+        });
+      }
+
+      function goToSlide(idx, animate) {
+        const target = ((idx % spotlightItems.length) + spotlightItems.length) % spotlightItems.length;
+        if (transitionTimer) {
+          clearTimeout(transitionTimer);
+          transitionTimer = null;
+        }
+
+        if (!animate || prefersReducedMotion || !stageEl) {
+          applySlide(target);
+          return;
+        }
+
+        stageEl.classList.add('opacity-0', 'translate-x-2');
+        transitionTimer = setTimeout(function () {
+          applySlide(target);
+          stageEl.classList.remove('opacity-0', 'translate-x-2');
+        }, 140);
+      }
+
+      function startAutoplay() {
+        stopAutoplay();
+        if (isPaused) return;
+        autoplayTimer = setInterval(function () {
+          goToSlide(currentSlide + 1, true);
+        }, AUTOPLAY_MS);
+      }
+
+      function stopAutoplay() {
+        if (autoplayTimer) {
+          clearInterval(autoplayTimer);
+          autoplayTimer = null;
+        }
+      }
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          const idx = Number(dot.getAttribute('data-slide-idx'));
+          if (idx === currentSlide) {
+            startAutoplay();
+            return;
+          }
+          goToSlide(idx, true);
+          startAutoplay();
+        });
+      });
+
+      if (panelEl) {
+        panelEl.addEventListener('mouseenter', function () {
+          isPaused = true;
+          stopAutoplay();
+        });
+        panelEl.addEventListener('mouseleave', function () {
+          isPaused = false;
+          startAutoplay();
+        });
+        panelEl.addEventListener('focusin', function () {
+          isPaused = true;
+          stopAutoplay();
+        });
+        panelEl.addEventListener('focusout', function (e) {
+          if (!panelEl.contains(e.relatedTarget)) {
+            isPaused = false;
+            startAutoplay();
+          }
+        });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        panelEl.addEventListener('touchstart', function (e) {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        panelEl.addEventListener('touchend', function (e) {
+          if (!e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) {
+              goToSlide(currentSlide + 1, true);
+            } else {
+              goToSlide(currentSlide - 1, true);
+            }
+            startAutoplay();
+          }
+        }, { passive: true });
+      }
+
+      applySlide(0);
+      startAutoplay();
+    })();
+  </script>
+
+
+</body></html>

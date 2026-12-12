@@ -1,0 +1,524 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PENG PLAY — Our Games</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Radio+Canada+Big:wght@600;700&amp;family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .chamfer-btn {
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    }
+    .chamfer-card {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+    }
+    /* Wordah purple & neon identity within Peng Play's dark card framework */
+    .wordah-card {
+      border-color: rgba(168, 85, 247, 0.45);
+      background-image: radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.14), transparent 55%),
+                        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.08), transparent 50%);
+    }
+    .wordah-card:hover {
+      border-color: rgba(192, 132, 252, 0.85);
+    }
+    .wordah-accent-text {
+      color: #c084fc;
+    }
+    .wordah-neon-badge {
+      background-color: rgba(147, 51, 234, 0.22);
+      color: #e9d5ff;
+      border: 1px solid rgba(192, 132, 252, 0.55);
+    }
+    .wordah-game-chip {
+      background-color: rgba(88, 28, 135, 0.35);
+      color: #f3e8ff;
+      border: 1px solid rgba(192, 132, 252, 0.4);
+    }
+    .wordah-cta-btn {
+      background-color: #9333ea;
+      color: #faf5ff;
+    }
+    .wordah-cta-btn:hover {
+      background-color: #a855f7;
+    }
+    /* Wordah Farm pixel-art grid aesthetic */
+    .pixel-stage-bg {
+      background-color: #161b18;
+      background-image:
+        linear-gradient(to right, rgba(110, 231, 183, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(110, 231, 183, 0.07) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .pixel-farm-badge {
+      background-color: rgba(16, 185, 129, 0.16);
+      color: #a7f3d0;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card, .project-media { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-brand-charcoal text-dark-on-surface font-body antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation (Matched verbatim to PengPlayHomeV2) -->
+  <header class="sticky top-0 z-50 bg-brand-charcoal/95 border-b border-dark-surface-container-high">
+    <div class="max-w-7xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <!-- Official PENG PLAY Brand Icon & Wordmark -->
+      <a href="index.html#home" class="flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-orange rounded-DEFAULT">
+        <img src="assets/logo.png" alt="PENG PLAY official studio icon" class="w-10 h-10 object-contain transition-transform duration-state-change ease-state-change group-hover:scale-105">
+        <span class="font-display text-headline-sm text-dark-on-surface tracking-tight uppercase" data-design-text-token="headline-sm">
+          PENG PLAY
+        </span>
+      </a>
+
+      <!-- Main Navigation Links -->
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="index.html#home" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">HOME</a>
+        <a href="#catalogue" aria-current="page" class="font-headline text-label-lg text-brand-orange uppercase tracking-wider transition-colors duration-state-change hover:text-dark-on-surface" data-design-text-token="label-lg">OUR GAMES</a>
+        <a href="index.html#about-us" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">ABOUT US</a>
+        <a href="index.html#socials" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">SOCIALS</a>
+        <!-- <a href="index.html#socials" class="font-headline text-label-lg text-dark-on-surface uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange" data-design-text-token="label-lg">CONTACT</a> -->
+      </nav>
+
+      <!-- Subtle Studio Channel + Mobile Menu -->
+      <div class="flex items-center gap-gutter-sm">
+        <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-gutter-xs font-label text-label-md text-dark-on-surface-variant uppercase tracking-wider transition-colors duration-state-change hover:text-brand-orange">
+          <span class="w-2 h-2 rounded-full bg-brand-orange"></span>
+          <span data-design-text-token="label-md">DISCORD</span>
+        </a>
+
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-dark-surface-container-high text-dark-on-surface transition-transform duration-state-change ease-state-change hover:-translate-y-0.5">
+          <span class="material-symbols-outlined">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-surface-container border-t border-dark-surface-container-high px-page-margin py-gutter-lg">
+      <nav aria-label="Mobile" class="flex flex-col gap-gutter-md">
+        <a href="index.html#home" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">HOME</a>
+        <a href="#catalogue" aria-current="page" class="font-headline text-label-lg text-brand-orange uppercase" data-design-text-token="label-lg">OUR GAMES</a>
+        <a href="index.html#about-us" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">ABOUT US</a>
+        <a href="index.html#socials" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">SOCIALS</a>
+        <!-- <a href="index.html#socials" class="font-headline text-label-lg text-dark-on-surface uppercase" data-design-text-token="label-lg">CONTACT</a> -->
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. COMPACT PAGE INTRODUCTION -->
+    <section id="catalogue" class="bg-brand-charcoal text-dark-on-surface pt-gutter-xl pb-gutter-xl border-b border-dark-surface-container-high">
+      <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-end">
+        <div class="lg:col-span-7 flex flex-col items-start gap-gutter-sm">
+          <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">THE PENG PLAY CATALOGUE</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface uppercase text-balance" data-design-text-token="display-lg">
+            MORE THAN ONE WAY TO PLAY.
+          </h1>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="font-body text-body-md text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+            From hand-crafted adventures to word games that bring communities together, explore the games and experiences we&#39;re creating at Peng Play. Different worlds, different ways to play, one place to find them.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PROJECT SHOWCASE -->
+    <section aria-label="Peng Play Projects" class="py-section bg-dark-surface text-dark-on-surface">
+      <div class="max-w-7xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- PROJECT 01 — PENG (Largest Featured Flagship Presentation) -->
+        <article id="project-peng" class="project-card group border border-dark-surface-container-highest bg-dark-surface-container chamfer-card overflow-hidden transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-brand-orange">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <!-- Flagship Landscape Gameplay & Character Visuals -->
+            <div class="lg:col-span-7 relative bg-brand-charcoal overflow-hidden border-b lg:border-b-0 lg:border-r border-dark-surface-container-highest flex items-center justify-center">
+              <img src="assets/peng1.jpeg" alt="Illustration of PENG gameplay" class="project-media w-full h-auto object-contain transition-transform duration-surface-enter ease-state-change group-hover:scale-[1.02]">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/80 via-transparent to-brand-charcoal/25 pointer-events-none"></div>
+
+              <!-- Status Badge -->
+              <div class="absolute top-4 left-4">
+                <span data-component-id="badge-project-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs chamfer-btn bg-brand-orange text-brand-charcoal font-label uppercase">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">COMING SOON</span>
+                </span>
+              </div>
+
+              <!-- Authentic Character & World Strip -->
+              <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-gutter-md pointer-events-none">
+                <div class="flex items-center gap-gutter-sm bg-brand-charcoal/90 border border-dark-surface-container-highest px-gutter-md py-gutter-xs rounded-sm">
+                  <img src="assets/peng.png" alt="Peng character artwork" class="w-8 h-8 object-contain">
+                  <span class="font-label text-label-sm text-dark-on-surface uppercase" data-design-text-token="label-sm">PENG</span>
+                </div>
+                <span class="hidden sm:inline-block font-label text-label-sm text-dark-on-surface bg-brand-charcoal/85 px-gutter-sm py-gutter-xs rounded-sm uppercase" data-design-text-token="label-sm">CONCEPT-INSPIRED ART</span>
+              </div>
+            </div>
+
+            <!-- Flagship Editorial Copy -->
+            <div class="lg:col-span-5 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col items-start gap-gutter-md">
+                <div class="w-full flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-surface-container-highest">
+                  <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">2D ACTION ADVENTURE</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">01</span>
+                </div>
+
+                <h2 class="font-display text-display-lg-mobile md:text-headline-lg text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+                  PENG
+                </h2>
+
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  Join Peng on an adventure across vibrant, hand-crafted worlds, filled with memorable characters, challenging obstacles and plenty of surprises.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                
+              <button type="button" data-detail-target="detail-peng" aria-expanded="false" aria-controls="detail-peng" class="detail-toggle inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm chamfer-btn bg-brand-orange text-brand-charcoal font-headline text-label-lg uppercase tracking-wider hover:-translate-y-0.5"><span>DISCOVER PENG</span><span aria-hidden="true">→</span></button></div>
+            </div>
+          </div>
+
+          <!-- Expandable In-Page Project Details: PENG -->
+          <div id="detail-peng" hidden class="border-t border-dark-surface-container-highest bg-dark-surface-container-low p-gutter-lg lg:p-gutter-xl">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">PROJECT DOSSIER — PENG</span>
+                <button type="button" data-detail-close="detail-peng" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface-variant uppercase hover:text-brand-orange" data-design-text-token="label-sm">
+                  <span>CLOSE</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal overflow-hidden rounded-sm">
+                  <img src="assets/peng1.jpeg" alt="Illustration of PENG tutorial gameplay" class="w-full h-44 object-cover">
+                  <div class="p-gutter-sm">
+                    <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">CONCEPT-INSPIRED ART</span>
+                  </div>
+                </div>
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal overflow-hidden rounded-sm">
+                  <img src="assets/peng2.jpeg" alt="Illustration of PENG gameplay" class="w-full h-44 object-cover">
+                  <div class="p-gutter-sm">
+                    <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">WORLD INSPIRATION</span>
+                  </div>
+                </div>
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md flex flex-col justify-between gap-gutter-sm rounded-sm">
+                  <span class="font-label text-label-sm text-brand-orange uppercase" data-design-text-token="label-sm">CAST</span>
+                  <div class="flex items-center justify-around gap-gutter-sm py-gutter-sm">
+                    <img src="assets/peng.png" alt="Peng" class="h-24 object-contain">
+                  </div>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">PENG · PONG · AZERDY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 02 — WORDAH (Equally Considered, Purple & Neon Identity) -->
+        <article id="project-wordah" class="project-card wordah-card group border bg-dark-surface-container chamfer-card overflow-hidden transition-transform duration-state-change ease-state-change hover:-translate-y-1">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <!-- Wordah Editorial Copy & 4 Existing Games -->
+            <div class="lg:col-span-6 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg order-2 lg:order-1">
+              <div class="flex flex-col items-start gap-gutter-md">
+                <div class="w-full flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-surface-container-highest">
+                  <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">DISCORD GAME BOT</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">02</span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <h2 class="font-display text-display-lg-mobile md:text-headline-lg text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+                    WORDAH
+                  </h2>
+                  <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">
+                    WORD GAMES. COMMUNITY. GOOD TIMES.
+                  </span>
+                </div>
+
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A Discord game bot bringing multiplayer word games, challenges and community interaction directly into Discord servers.
+                </p>
+
+                <!-- Existing Wordah Games -->
+                <div class="w-full flex flex-col gap-gutter-sm pt-gutter-xs">
+                  <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">INCLUDED GAMES</span>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+                    <div class="wordah-game-chip px-gutter-md py-gutter-sm rounded-sm text-center">
+                      <span class="font-label text-label-md uppercase" data-design-text-token="label-md">CONTACT</span>
+                    </div>
+                    <div class="wordah-game-chip px-gutter-md py-gutter-sm rounded-sm text-center">
+                      <span class="font-label text-label-md uppercase" data-design-text-token="label-md">IMPOSTAH</span>
+                    </div>
+                    <div class="wordah-game-chip px-gutter-md py-gutter-sm rounded-sm text-center">
+                      <span class="font-label text-label-md uppercase" data-design-text-token="label-md">NUMBAH</span>
+                    </div>
+                    <div class="wordah-game-chip px-gutter-md py-gutter-sm rounded-sm text-center">
+                      <span class="font-label text-label-md uppercase" data-design-text-token="label-md">CONNECT</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                <button type="button" data-detail-target="detail-wordah" aria-expanded="false" aria-controls="detail-wordah" class="detail-toggle wordah-cta-btn inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md chamfer-btn font-headline text-label-lg uppercase tracking-wider transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-on-surface">
+                  <span data-design-text-token="label-lg">DISCOVER WORDAH</span>
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Wordah Discord Interface Screenshot & Bot Identity -->
+            <div class="lg:col-span-6 relative bg-brand-charcoal overflow-hidden border-b lg:border-b-0 lg:border-l border-dark-surface-container-highest min-h-[300px] lg:min-h-[400px] order-1 lg:order-2">
+              <img src="assets/wordah2.jpeg" alt="Wordah word games illustration" class="project-media w-full h-full object-cover object-[center_70%] transition-transform duration-surface-enter ease-state-change group-hover:scale-[1.03]">
+              <div class="absolute inset-0 bg-gradient-to-t from-brand-charcoal/75 via-transparent to-transparent pointer-events-none"></div>
+
+              <!-- Live Discord Experience Badge -->
+              <div class="absolute top-4 right-4">
+                <span class="wordah-neon-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs chamfer-btn font-label uppercase">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">DISCORD BOT</span>
+                </span>
+              </div>
+
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-gutter-sm pointer-events-none">
+                <span class="font-label text-label-sm text-dark-on-surface bg-brand-charcoal/90 border border-dark-surface-container-highest px-gutter-md py-gutter-xs rounded-sm uppercase" data-design-text-token="label-sm">
+                  WORDAH APP · LIVE IN DISCORD
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expandable In-Page Project Details: WORDAH -->
+          <div id="detail-wordah" hidden class="border-t border-dark-surface-container-highest bg-dark-surface-container-low p-gutter-lg lg:p-gutter-xl">
+            <div class="flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">PROJECT DOSSIER — WORDAH</span>
+                <button type="button" data-detail-close="detail-wordah" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface-variant uppercase hover:text-dark-on-surface" data-design-text-token="label-sm">
+                  <span>CLOSE</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+                <div class="md:col-span-5 border border-dark-surface-container-highest bg-brand-charcoal overflow-hidden rounded-sm">
+                  <img src="assets/wordah1.jpeg" alt="Wordah word games illustration" class="w-full h-56 object-cover object-top">
+                </div>
+                <div class="md:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">CONTACT</span>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Submit the same word as everyone else in the lobby to win before your chances run out.</p>
+                  </div>
+                  <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">IMPOSTAH</span>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Social word deduction built for server groups—spot who doesn&#39;t know the secret word.</p>
+                  </div>
+                  <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">NUMBAH</span>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Fast-paced number and logic rounds directly inside your Discord channels.</p>
+                  </div>
+                  <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                    <span class="font-label text-label-md wordah-accent-text uppercase" data-design-text-token="label-md">CONNECT</span>
+                    <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Group words by hidden links and challenge your community&#39;s pattern sense.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center justify-end">
+                <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-label text-label-md wordah-accent-text uppercase hover:text-dark-on-surface" data-design-text-token="label-md">
+                  <span>PLAY IN THE PENG PLAY DISCORD</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 — WORDAH FARM (Dedicated Presentation, Pixel-Art Concept Stage) -->
+        <article id="project-wordah-farm" class="project-card group border border-dark-surface-container-highest bg-dark-surface-container chamfer-card overflow-hidden transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:border-brand-orange">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            <!-- Pixel-Art Concept Stage Visual (No Generic Farm Art Substituted) -->
+            <div class="lg:col-span-6 pixel-stage-bg relative overflow-hidden border-b lg:border-b-0 lg:border-r border-dark-surface-container-highest min-h-[280px] lg:min-h-[340px] flex flex-col justify-between p-gutter-lg">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-project-status" data-component-type="badge" data-component-variant="status" role="status" class="pixel-farm-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs chamfer-btn font-label uppercase shrink-0">
+                  <span class="font-label text-label-md" data-design-text-token="label-md">IN DEVELOPMENT</span>
+                </span>
+                <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">PIXEL-ART AESTHETIC</span>
+              </div>
+
+              <!-- Crisp Geometric Pixel-Art Grid Emblem (In-Development Placeholder) -->
+              <div class="my-auto py-gutter-lg flex flex-col items-center justify-center gap-gutter-md text-center">
+                <div class="grid grid-cols-5 gap-1 p-gutter-md border border-dark-surface-container-highest bg-brand-charcoal/80" aria-hidden="true">
+                  <span class="w-3 h-3 bg-transparent"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-transparent"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-dark-tertiary-container"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-dark-tertiary-container"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-brand-orange"></span>
+                  <span class="w-3 h-3 bg-transparent"></span>
+                  <span class="w-3 h-3 bg-dark-surface-variant"></span>
+                  <span class="w-3 h-3 bg-dark-surface-variant"></span>
+                  <span class="w-3 h-3 bg-dark-surface-variant"></span>
+                  <span class="w-3 h-3 bg-transparent"></span>
+                </div>
+                <span class="font-label text-label-md text-dark-on-surface uppercase tracking-wider" data-design-text-token="label-md">
+                  WORDAH UNIVERSE · CONCEPT &amp; PIXEL ART IN PROGRESS
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-sm text-dark-on-surface-variant uppercase" data-design-text-token="label-sm">SHARED COMMUNITY WORLD</span>
+              </div>
+            </div>
+
+            <!-- Wordah Farm Editorial Copy -->
+            <div class="lg:col-span-6 p-gutter-lg lg:p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+              <div class="flex flex-col items-start gap-gutter-md">
+                <div class="w-full flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-dark-surface-container-highest">
+                  <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">FARMING &amp; LIFE SIMULATION</span>
+                  <span class="font-label text-label-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">03</span>
+                </div>
+
+                <h2 class="font-display text-display-lg-mobile md:text-headline-lg text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+                  WORDAH FARM
+                </h2>
+
+                <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                  A pixel-art farming experience set within the Wordah universe. Build your own farm, develop your little corner of the world and connect with a shared community.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+                
+              <button type="button" data-detail-target="detail-wordah-farm" aria-expanded="false" aria-controls="detail-wordah-farm" class="detail-toggle inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm chamfer-btn bg-brand-orange text-brand-charcoal font-headline text-label-lg uppercase tracking-wider hover:-translate-y-0.5"><span>DISCOVER WORDAH FARM</span><span aria-hidden="true">→</span></button></div>
+            </div>
+          </div>
+
+          <!-- Expandable In-Page Project Details: WORDAH FARM -->
+          <div id="detail-wordah-farm" hidden class="border-t border-dark-surface-container-highest bg-dark-surface-container-low p-gutter-lg lg:p-gutter-xl">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <span class="font-label text-label-md text-brand-orange uppercase" data-design-text-token="label-md">PROJECT DOSSIER — WORDAH FARM</span>
+                <button type="button" data-detail-close="detail-wordah-farm" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-on-surface-variant uppercase hover:text-brand-orange" data-design-text-token="label-sm">
+                  <span>CLOSE</span>
+                  <span class="material-symbols-outlined text-base" aria-hidden="true">close</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-brand-orange uppercase" data-design-text-token="label-sm">THE WORLD</span>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Set within the wider Wordah universe, expanding community play into a persistent pixel-art world.</p>
+                </div>
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-brand-orange uppercase" data-design-text-token="label-sm">CRAFT &amp; STYLE</span>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Built around a crisp, tactile pixel-art aesthetic as you grow, tend, and shape your own corner of the map.</p>
+                </div>
+                <div class="border border-dark-surface-container-highest bg-brand-charcoal p-gutter-md rounded-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-brand-orange uppercase" data-design-text-token="label-sm">FOLLOW PROGRESS</span>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Early development previews and updates will be shared with the Peng Play community on Discord and Instagram.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Preserved from PengPlayHomeV2) -->
+  <footer class="bg-dark-surface-container-lowest text-dark-on-surface border-t border-dark-surface-container-high py-section">
+    <div class="max-w-7xl mx-auto px-page-margin grid grid-cols-1 md:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Studio Identity -->
+      <div class="md:col-span-5 flex flex-col gap-gutter-md">
+        <a href="index.html#home" class="flex items-center gap-gutter-sm">
+          <img src="assets/logo.png" alt="PENG PLAY official studio icon" class="w-10 h-10 object-contain">
+          <span class="font-display text-headline-sm text-dark-on-surface uppercase" data-design-text-token="headline-sm">PENG PLAY</span>
+        </a>
+        <p class="font-body text-body-sm text-dark-on-surface-variant max-w-sm" data-design-text-token="body-sm">Good Play. Peng Play</p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-brand-orange uppercase mb-gutter-xs" data-design-text-token="label-md">STUDIO</span>
+        <a href="index.html#home" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">HOME</a>
+        <a href="#catalogue" class="font-body text-body-sm text-brand-orange hover:text-dark-on-surface" data-design-text-token="body-sm">OUR GAMES</a>
+        <a href="index.html#about-us" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">ABOUT US</a>
+        <a href="index.html#socials" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">SOCIALS</a>
+        <!-- <a href="index.html#socials" class="font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">CONTACT</a> -->
+      </div>
+
+      <!-- Official Social Channels -->
+      <div class="md:col-span-4 flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-md text-brand-orange uppercase mb-gutter-xs" data-design-text-token="label-md">CONNECT</span>
+        <a href="https://www.instagram.com/pengplay.dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">photo_camera</span>
+          <span>Instagram (@peng.play.dev)</span>
+        </a>
+        <a href="https://discord.gg/fbKBxcZnHr" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface hover:text-brand-orange" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined text-brand-orange" aria-hidden="true">forum</span>
+          <span>Discord Community</span>
+        </a>
+        <div class="inline-flex items-center gap-gutter-sm font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">
+          <span class="material-symbols-outlined" aria-hidden="true">smart_display</span>
+          <span>YouTube (Coming soon)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-dark-surface-container-high flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">© 2026 PENG PLAY · pengplay.dev</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant" data-design-text-token="label-sm">GAMES &amp; INTERACTION</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      if (btn && menu) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          menu.classList.toggle('hidden');
+        });
+      }
+
+      document.querySelectorAll('.detail-toggle').forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const targetId = toggle.getAttribute('data-detail-target');
+          const panel = targetId ? document.getElementById(targetId) : null;
+          if (!panel) return;
+          const willOpen = panel.hasAttribute('hidden');
+          if (willOpen) {
+            panel.removeAttribute('hidden');
+            toggle.setAttribute('aria-expanded', 'true');
+          } else {
+            panel.setAttribute('hidden', '');
+            toggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      document.querySelectorAll('[data-detail-close]').forEach(function (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          const targetId = closeBtn.getAttribute('data-detail-close');
+          const panel = targetId ? document.getElementById(targetId) : null;
+          const toggle = targetId ? document.querySelector('[data-detail-target="' + targetId + '"]') : null;
+          if (panel) panel.setAttribute('hidden', '');
+          if (toggle) toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
